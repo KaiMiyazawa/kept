@@ -67,3 +67,49 @@ scenes:
       - click: "#dlg button[value=ok]"
       - wait: "#ledger:not([hidden])"
       - say: The page has a private link. Instead of flowers, a friend can add a month.
+  - id: model
+    kind: capture
+    transition: dissolve
+    setup: [{goto: "http://127.0.0.1:8770/docs/video/slides.html#model"}]
+    steps:
+      - say: Why is that hard? Rescuers name a character. Shy. Manja. People who are grieving describe it instead. A search for the word shy never finds the sofa.
+  - id: score
+    kind: capture
+    setup: [{goto: "http://127.0.0.1:8770/docs/video/slides.html#score"}]
+    steps:
+      - say: PENDING
+  - id: money
+    kind: capture
+    transition: dissolve
+    setup: [{goto: "http://127.0.0.1:8770/docs/video/slides.html#money"}]
+    steps:
+      - say: Money goes two ways. Each month of care goes to a shared fund for animals still waiting. The printed keepsake, thirty-nine ringgit once, pays for PetFinder.my itself.
+      - say: Hosting is about five US dollars a month. It adds one link to the site, and gives rescuers no new work.
+  - id: chinese
+    kind: capture
+    transition: dissolve
+    setup: [{goto: "/?lang=zh"}, {click: "#new"}, {type: "#fn", text: 阿福}, {js: "new Promise(r=>setTimeout(r,2500))"}]
+    steps:
+      - say: It works with no photo and one short sentence. In English, Malay, or Chinese.
+      - type: "#ft"
+        text: 她总是躲在沙发底下，客人走了才出来。
+      - click: "#save"
+      - wait: "#own:not([hidden])"
+      - click: "#keep"
+      - wait: "#meet:not([hidden])"
+      - wait_for_narration: true
+  - id: year
+    kind: capture
+    transition: dissolve
+    setup: [{goto: "/?lang=en"}, {js: "new Promise(r=>setTimeout(r,2500))"}, {click: "#keep"}, {wait: "#meet:not([hidden])"}, {click: "#give"}, {type: "#gn", text: Aina}, {click: "#dlg button[value=ok]"}, {wait: "#ledger:not([hidden])"}]
+    overlays: [{type: text, text: "Simulated year. The pace comes from past PetFinder.my listings.", position: top, size: 24, duration: 9}]
+    steps:
+      - say: And a year from now, Tompok's page is still here.
+      - click: "#ahead"
+      - say: Each time one of them found a home, the next month passed to another. All of it in her name.
+  - id: end
+    kind: capture
+    transition: dissolve
+    setup: [{goto: "http://127.0.0.1:8770/docs/video/slides.html#end"}]
+    steps:
+      - say: Kept. A page that keeps them. A month of care, in their name.

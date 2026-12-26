@@ -14,7 +14,7 @@ People who lose a pet look for something to do with the love that is left. Frien
 2. **Meet one who is waiting.** Only if the owner presses the button. Kept reads their words and finds an animal with a similar *character*, never a similar face. Someone writes "She hid under the sofa whenever visitors came." Kept answers with Milo, whose rescuer wrote "Shy but once warmed up to the person, very manja."
 3. **Give a month.** RM30, the unit SPCA Selangor already uses. Payment is simulated here.
 4. **Friends join.** The page has a private link. Instead of flowers, a friend adds a month and a line.
-5. **When that animal goes home, the next month passes to another.** A year later the page shows the faces of those its months reached.
+5. **When that animal finds a home, the next month passes to another.** A year later the page shows the faces of those its months reached.
 
 English, Malay and Chinese are built in. It works with no photo and with one short sentence.
 
@@ -62,7 +62,7 @@ The middle row uses 1.6%, the share of visitors who give on large US nonprofit s
 
 **Running cost.** Pages, model and photos are static files plus one small database on Cloudflare. The paid plan is US$5 a month, and includes 10 million requests. At 1,000 visitors a month that is about RM[ ] in total; at 100,000 it is still the same US$5. There is no AI bill, because the model runs on the visitor's device. The first visit downloads about [MB] MB, once, and only on pages where it may be needed.
 
-**How long does a month last?** Using the 2019 adoption-speed classes, a page funded for a full year would see a middle value of 3 to 5 animals go home, depending on how long the 28% still waiting at 100 days go on waiting. The data does not say, so this is a range.
+**How long does a month last?** Using the 2019 adoption-speed classes, a page funded for a full year would see a middle value of 3 to 5 animals find homes, depending on how long the 28% still waiting at 100 days go on waiting. The data does not say, so this is a range.
 
 ## Putting it on PetFinder.my
 
@@ -73,7 +73,7 @@ The middle row uses 1.6%, the share of visitors who give on large US nonprofit s
 
 ## What came before
 
-Memorial pages that support rescue exist; The Pet Memorial in the US has run for years. What we have not seen is the link to one local animal, chosen by character, with the month handed on when that animal goes home.
+Memorial pages that support rescue exist; The Pet Memorial in the US has run for years. What we have not seen is the link to one local animal, chosen by character, with the month handed on when that animal finds a home.
 
 ## Built with
 
