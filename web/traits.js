@@ -4,11 +4,11 @@ const NEG={shy:/not (at all )?shy|never shy/i,affectionate:/never a lap|(did not
 function traitsKw(t){return Object.keys(RX).filter(k=>RX[k].test(t)&&!(NEG[k]&&NEG[k].test(t)))}
 
 let ready=null;
-function load(){return ready??=(async()=>{const[{pipeline,env},W]=await Promise.all([import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.1'),fetch('traits.json').then(r=>r.json())]);
- env.allowRemoteModels=false;env.allowLocalModels=true;env.localModelPath='models/';
+function load(){return ready??=(async()=>{const[{pipeline,env},W]=await Promise.all([import('https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.1'),fetch('/traits.json').then(r=>r.json())]);
+ env.allowRemoteModels=false;env.allowLocalModels=true;env.localModelPath='/models/';
  return{W,e:await pipeline('feature-extraction','kept-minilm',{dtype:'q8'})}})().catch(x=>{console.warn('model unavailable',x);return null})}
 // 文ごとに読み、いちばん自信のある順に [{k,p,s}] を返す。s は根拠になった飼い主の文
-async function traits(t){const S=t.split(/(?<=[.!?。！？])\s*|\n+/).map(s=>s.trim()).filter(s=>s.length>3).slice(0,12);if(!S.length)return[];
+export async function traits(t){const S=t.split(/(?<=[.!?。！？])\s*|\n+/).map(s=>s.trim()).filter(s=>s.length>3).slice(0,12);if(!S.length)return[];
  // 端末が遅いときは待たせず、この1回だけ単語の一致で答える
  const m=await Promise.race([load(),new Promise(r=>setTimeout(r,8000))]);if(!m)return traitsKw(t).map(k=>({k,p:.5,s:S.find(s=>RX[k].test(s))||''}));
  const E=(await m.e(S,{pooling:'mean',normalize:true})).tolist(),o={};

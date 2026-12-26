@@ -5,3 +5,4 @@ web/pets/
 .venv/
 __pycache__/
 web/models/
+.wrangler/
