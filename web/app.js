@@ -34,7 +34,7 @@ function draw(){
  $('mem').textContent=P.text;show('mem',!!P.text);$('keep').textContent=t.care(P.name);show('example',!!P.example);show('ai',!!P.example);
  show('album',!!rest.length);$('al').replaceChildren(...rest.map(p=>{const f=el('figure'),i=pic(p.src,p.c||t.photoOf(P.name));i.loading='lazy';f.append(i);if(p.c)f.append(el('figcaption',p.c));return f}));
  $('count').textContent=P.months.length?t.count(P.months.length,P.name):t.none();
- show('own',!!key);show('edtools',!!P.edition);show('buy',!P.edition);ledger()}
+ show('own',!!key);show('report',!!P.id&&!key);$('report').textContent=t.report;$('report').disabled=false;show('edtools',!!P.edition);show('buy',!P.edition);$('remind').checked=!!P.remind;$('oerr').textContent='';ledger()}
 
 /* Choose by character. The first match is remembered for the page so friends care for the same animal. */
 async function choose(next){
@@ -90,13 +90,15 @@ const alertLine=s=>{const p=el('p',s);p.setAttribute('role','alert');$('meet').q
 $('ahead').onclick=()=>{ahead=!ahead;ledger();go('ledger')};
 
 $('share').onclick=async()=>{const u=location.origin+location.pathname;show('url');$('url').value=u;$('url').select();try{if(navigator.share&&matchMedia('(pointer:coarse)').matches)await navigator.share({title:P.name,url:u});else{await navigator.clipboard.writeText(u);$('share').textContent=t.copied;setTimeout(()=>$('share').textContent=t.share,2500)}}catch{}};
-$('buy').onclick=async()=>{await api(`/${P.id}`,'PATCH',{edition:true});P.edition=true;draw()};
-$('addp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const c=prompt(t.cap)||'';try{await api(`/${P.id}/photo`,'POST',{src:await shrink(f),c});await open(P.id);draw()}catch{}};
+const oerr=()=>{$('oerr').textContent=t.fail};
+$('buy').onclick=()=>api(`/${P.id}`,'PATCH',{edition:true}).then(()=>{P.edition=true;draw()}).catch(oerr);
+$('addp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{await api(`/${P.id}/photo`,'POST',{src:await shrink(f),c:$('cap').value.trim()});$('cap').value='';await open(P.id);draw()}catch{oerr()}};
 $('print').onclick=async()=>{const page=(...n)=>{const d=el('div');d.append(...n);return d},B=[page(el('h1',P.name),el('p',$('dates').textContent))];
  P.photos.forEach((p,i)=>{B.push(page(pic(p.src,''),...(p.c?[el('p',p.c)]:[])));if(!i&&P.text)B.push(page(el('p',P.text,'m')))});if(P.months.length)B.push(page(el('p',t.count(P.months.length,P.name)),...P.months.filter(m=>m.note).map(m=>el('p',`${m.note}\n${t.by(m.giver)}`))));
  $('book').replaceChildren(...B);await Promise.all([...$('book').querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));print()};
-$('remind').onchange=e=>api(`/${P.id}`,'PATCH',{remind:e.target.checked}).catch(()=>{e.target.checked=!e.target.checked});
-let armed=false;$('del').onclick=async()=>{if(!armed){armed=true;$('del').textContent=t.del2;setTimeout(()=>{armed=false;$('del').textContent=t.del},5000);return}await api(`/${P.id}`,'DELETE');localStorage.removeItem(`key:${P.id}`);location.href='/'};
+$('remind').onchange=e=>api(`/${P.id}`,'PATCH',{remind:e.target.checked}).then(()=>{P.remind=e.target.checked}).catch(()=>{e.target.checked=!e.target.checked;oerr()});
+$('report').onclick=()=>{$('report').disabled=true;api(`/${P.id}/report`,'POST',{}).then(()=>$('report').textContent=t.reported,()=>{$('report').textContent=t.fail;$('report').disabled=false})};
+let armed=false;$('del').onclick=async()=>{if(!armed){armed=true;$('del').textContent=t.del2;setTimeout(()=>{armed=false;$('del').textContent=t.del},5000);return}try{await api(`/${P.id}`,'DELETE')}catch{return oerr()}localStorage.removeItem(`key:${P.id}`);location.href='/'};
 
 async function open(id){key=store.get(`key:${id}`);P=await api(`/${id}`);read=null;lastMeet=null;ahead=false;seen.clear();show('meet',false)}
 for(const[k,v]of Object.entries(langs))$('lang').append(new Option(v,k,false,k===lang));

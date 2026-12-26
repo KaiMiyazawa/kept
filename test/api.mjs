@@ -10,7 +10,7 @@ ok('empty name',(await q('POST','',{name:' '})).s===400);ok('bad json',(await q(
 ok('other origin',(await q('POST','',{name:'a'},{origin:'https://evil.test'})).s===403);
 const m=await q('POST',`/${id}/months`,{giver:'Aina',note:'hi',pet:'7ada9a854'});ok('month',m.s===201&&m.j.months.length===1&&m.j.pet==='7ada9a854');
 await q('POST',`/${id}/months`,{pet:'15721ae3c'});g=await q('GET','/'+id);ok('friends join, first animal stays',g.j.months.length===2&&g.j.pet==='7ada9a854');ok('bad pet',(await q('POST',`/${id}/months`,{pet:'<x>'})).s===400);
-ok('delete without key',(await q('DELETE','/'+id)).s===403);ok('patch without key',(await q('PATCH','/'+id,{edition:true})).s===403);ok('extra photo needs keepsake',(await q('POST',`/${id}/photo`,{src:px},k)).s===402);
+ok('anyone can report',(await q('POST',`/${id}/report`,{})).s===201);ok('delete without key',(await q('DELETE','/'+id)).s===403);ok('patch without key',(await q('PATCH','/'+id,{edition:true})).s===403);ok('extra photo needs keepsake',(await q('POST',`/${id}/photo`,{src:px},k)).s===402);
 ok('keepsake',(await q('PATCH','/'+id,{edition:true},k)).s===200);ok('extra photo',(await q('POST',`/${id}/photo`,{src:px,c:'two'},k)).s===201);
 const h=await fetch(B.replace('/api/pages','')+'/p/'+id);ok('page is not indexed',h.status===200&&h.headers.get('x-robots-tag')==='noindex');
 ok('delete',(await q('DELETE','/'+id,undefined,k)).s===200);ok('gone',(await q('GET','/'+id)).s===404);console.log(bad?`${bad} failed`:'all passed');process.exit(bad?1:0)

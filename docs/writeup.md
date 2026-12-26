@@ -69,7 +69,7 @@ The middle row uses 1.6%, the share of visitors who give on large US nonprofit s
 - One link in the owner's account ("In memory"), and a QR card for vets and pet cremation services.
 - The listing data it needs is already there: name, photo, description. Rescuers do nothing new.
 - The fund, the eligible rescuers and the payout check stay in PetFinder.my's hands.
-- Before launch: a real payment provider, photo and text checks, a report button, and conversations with owners of different faiths about the wording.
+- Before launch: a real payment provider, automatic photo and text checks (today there is only a report button), and conversations with owners of different faiths about the wording.
 
 ## What came before
 

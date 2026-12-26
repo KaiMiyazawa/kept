@@ -27,8 +27,8 @@
 
  <section class="dark" id="own" hidden><div class="in"><p class="sm" data-t="own"></p><div class="tools">
   <div class="stack"><button id="share" data-t="share"></button><p data-t="sharet"></p><input id="url" readonly aria-label="Link" hidden></div>
-  <div class="stack"><h3 data-t="ed"></h3><p data-t="edt"></p><button class="q" id="buy" data-t="edb"></button><div class="row" id="edtools" hidden><label class="b q" for="addp" data-t="edadd"></label><input class="vh" id="addp" type="file" accept="image/*"><button class="q" id="print" data-t="edprint"></button></div></div>
-  <div class="stack"><label class="chk"><input type="checkbox" id="remind"><span data-t="rem"></span></label><p class="sm" data-t="remt"></p><button class="t" id="del" data-t="del"></button></div>
+  <div class="stack"><h3 data-t="ed"></h3><p data-t="edt"></p><button class="q" id="buy" data-t="edb"></button><div class="row" id="edtools" hidden><label for="cap" data-t="cap"></label><input id="cap" maxlength="80" autocomplete="off"><label class="b q" for="addp" data-t="edadd"></label><input class="vh" id="addp" type="file" accept="image/*"><button class="q" id="print" data-t="edprint"></button></div></div>
+  <div class="stack"><label class="chk"><input type="checkbox" id="remind"><span data-t="rem"></span></label><p class="sm" data-t="remt"></p><button class="t" id="del" data-t="del"></button><p id="oerr" role="alert"></p></div>
  </div></div></section>
 </main>
 
@@ -47,6 +47,6 @@
  <label for="gn" data-t="gname"></label><input id="gn" maxlength="24" autocomplete="name"><label for="gt" id="gtl"></label><textarea id="gt" maxlength="140" rows="2"></textarea>
  <p class="note" data-t="demo"></p><div class="row"><button value="ok" data-t="confirm"></button><button class="q" value="no" formnovalidate data-t="cancel"></button></div></form></dialog>
 <div id="book" aria-hidden="true"></div>
-<footer class="sm"><span id="ai" data-t="ai"></span> <span data-t="foot"></span></footer>
+<footer class="sm"><span id="ai" data-t="ai"></span> <span data-t="foot"></span> <button class="t sm" id="report" data-t="report" hidden></button></footer>
 <script type="module" src="/app.js"></script>
 </body></html>
