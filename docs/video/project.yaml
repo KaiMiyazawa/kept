@@ -12,7 +12,7 @@ style:
   accent: "#f7f5f0"
   text: "#f7f5f0"
   background: "#4c463a"
-  captions: {max_chars: 62, size: 32}
+  captions: {max_chars: 84, size: 30}
 browser: {base_url: "http://127.0.0.1:8765", viewport: [1280, 720], device_scale_factor: 1.5, locale: en-US, type_delay: 0.045, color_scheme: dark}
 end_card: false
 scenes:
@@ -28,6 +28,7 @@ scenes:
     transition: dissolve
     setup: [{goto: "http://127.0.0.1:8770/docs/video/slides.html#why"}]
     steps:
+      - {hover: "#park", move: 0.05, after: 0}
       - say: PetFinder.my has found homes since 2008. The first animals it placed are old now, or gone.
       - say: Their families already know what a rescued animal can be. Kept gives them a way back.
   - id: make
@@ -72,17 +73,21 @@ scenes:
     transition: dissolve
     setup: [{goto: "http://127.0.0.1:8770/docs/video/slides.html#model"}]
     steps:
+      - {hover: "#park", move: 0.05, after: 0}
       - say: Why is that hard? Rescuers name a character. Shy. Manja. People who are grieving describe it instead. A search for the word shy never finds the sofa.
   - id: score
     kind: capture
     setup: [{goto: "http://127.0.0.1:8770/docs/video/slides.html#score"}]
     steps:
-      - say: PENDING
+      - {hover: "#park", move: 0.05, after: 0}
+      - say: So we trained a small model that reads what people describe. On two hundred and forty sealed memories, a word list scores point three four. Kept scores point seven four, inside the browser.
+      - say: In a blind comparison, AI judges picked its animal four to five times as often as a random one. It still misses irony. A guard dog who slept through two break-ins is read as loyal.
   - id: money
     kind: capture
     transition: dissolve
     setup: [{goto: "http://127.0.0.1:8770/docs/video/slides.html#money"}]
     steps:
+      - {hover: "#park", move: 0.05, after: 0}
       - say: Money goes two ways. Each month of care goes to a shared fund for animals still waiting. The printed keepsake, thirty-nine ringgit once, pays for PetFinder.my itself.
       - say: Hosting is about five US dollars a month. It adds one link to the site, and gives rescuers no new work.
   - id: chinese
@@ -97,6 +102,7 @@ scenes:
       - wait: "#own:not([hidden])"
       - click: "#keep"
       - wait: "#meet:not([hidden])"
+      - say: Again, both sentences are on the screen, so the reason can be checked. And she can always meet someone else.
       - wait_for_narration: true
   - id: year
     kind: capture
@@ -112,4 +118,5 @@ scenes:
     transition: dissolve
     setup: [{goto: "http://127.0.0.1:8770/docs/video/slides.html#end"}]
     steps:
+      - {hover: "#park", move: 0.05, after: 0}
       - say: Kept. A page that keeps them. A month of care, in their name.

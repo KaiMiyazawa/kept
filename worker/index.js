@@ -5,8 +5,11 @@ const str=(v,n)=>typeof v==='string'?v.replace(/[\u0000-\u0009\u000b-\u001f\u202
 const FREE=4,EDITION=12,MAX_PHOTO=400_000,MAX_MONTHS=60;
 async function hash(k){return [...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(k)))].map(b=>b.toString(16).padStart(2,'0')).join('')}
 function jpeg(s){if(typeof s!=='string'||!s.startsWith('data:image/jpeg;base64,'))return null;try{const b=Uint8Array.from(atob(s.slice(23)),c=>c.charCodeAt(0));return b.length<=MAX_PHOTO&&b[0]===0xff&&b[1]===0xd8?b:null}catch{return null}}
+// What the maker's own device read from their words. Each sentence must really be in the page's text.
+const KINDS=['shy','affectionate','playful','calm','clever','loyal','sociable'];
+const reading=(v,text)=>JSON.stringify((Array.isArray(v)?v:[]).slice(0,7).filter(x=>x&&KINDS.includes(x.k)&&x.p>0&&x.p<=1&&typeof x.s==='string'&&x.s&&text.includes(x.s)).map(x=>({k:x.k,p:+x.p,s:x.s})));
 async function view(db,p){const[ph,mo]=await db.batch([db.prepare('SELECT n,caption FROM photos WHERE page=? ORDER BY n').bind(p.id),db.prepare('SELECT giver,note,pet,made FROM months WHERE page=? ORDER BY n').bind(p.id)]);
- return{id:p.id,name:p.name,a:p.a,b:p.b,kind:p.kind,text:p.text,pet:p.pet,edition:!!p.edition,remind:!!p.remind,photos:ph.results.map(r=>({src:`/api/pages/${p.id}/photo/${r.n}`,c:r.caption})),months:mo.results}}
+ return{id:p.id,name:p.name,a:p.a,b:p.b,kind:p.kind,text:p.text,pet:p.pet,edition:!!p.edition,remind:!!p.remind,read:p.read?JSON.parse(p.read):null,photos:ph.results.map(r=>({src:`/api/pages/${p.id}/photo/${r.n}`,c:r.caption})),months:mo.results}}
 export default{async fetch(req,env){
  const u=new URL(req.url),s=u.pathname.split('/').filter(Boolean),m=req.method,db=env.DB;
  if(s[0]==='p'){const r=await env.ASSETS.fetch(new Request(new URL('/',u)));const h=new Headers(r.headers);h.set('x-robots-tag','noindex');h.set('referrer-policy','no-referrer');return new Response(r.body,{status:r.status,headers:h})}
@@ -34,7 +37,7 @@ export default{async fetch(req,env){
   // the rest needs the maker's key
   if(await hash(req.headers.get('x-key')||'')!==p.key)return J({error:'key'},403);
   if(m==='DELETE'&&!s[3]){await db.batch(['photos','months','reports'].map(t=>db.prepare(`DELETE FROM ${t} WHERE page=?`).bind(p.id)).concat(db.prepare('DELETE FROM pages WHERE id=?').bind(p.id)));return J({ok:true})}
-  if(m==='PATCH'&&!s[3]){await db.prepare('UPDATE pages SET remind=?,edition=? WHERE id=?').bind('remind'in body?+!!body.remind:p.remind,'edition'in body?+!!body.edition:p.edition,p.id).run();return J({ok:true})}
+  if(m==='PATCH'&&!s[3]){await db.prepare('UPDATE pages SET read=?,remind=?,edition=? WHERE id=?').bind('read'in body?reading(body.read,p.text):p.read,'remind'in body?+!!body.remind:p.remind,'edition'in body?+!!body.edition:p.edition,p.id).run();return J({ok:true})}
   if(m==='POST'&&s[3]==='photo'){if(!p.edition)return J({error:'edition'},402);const b=jpeg(body.src);if(!b)return J({error:'photo'},400);
    const r=await db.prepare('INSERT INTO photos SELECT ?1,COUNT(*),?2,?3 FROM photos WHERE page=?1 HAVING COUNT(*)<?4').bind(p.id,str(body.c,80),b,EDITION).run();return r.meta.changes?J({ok:true},201):J({error:'full'},409)}
   return J({error:'method'},405)

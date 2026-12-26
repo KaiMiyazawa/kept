@@ -1,0 +1,12 @@
+"""Blind judging page for a person: python3 analysis/judge.py  ->  http://127.0.0.1:8771  (answers: data/judge/human.json)
+40 English items, order fixed; which option came from the model is never sent to the page."""
+import json,random,http.server,pathlib
+D=pathlib.Path(__file__).parent.parent/'data/judge';I=[x for x in json.load(open(D/'blind.items.json')) if x['memory'].isascii() or '’' in x['memory']]
+ms=(' dia ',' yang ',' tak ',' saya ',' dah ',' nak ',' kat ');I=[x for x in I if len(x['options'])==3 and not any(w in f" {x['memory'].lower()} " for w in ms)];random.Random(7).shuffle(I);I=I[:40]
+P='''<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><title>Kept 判定</title><style>body{font:19px/1.6 Georgia,"Hiragino Mincho ProN",serif;background:#3c4640;color:#f7f5f0;max-width:720px;margin:5vh auto;padding:0 20px}button{display:block;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:1px solid #ffffff88;border-radius:3px;padding:14px 18px;margin:12px 0;cursor:pointer}button:hover,button:focus{background:#0003}p.s{font-size:15px;color:#dcddd6}blockquote{font-size:23px;margin:24px 0;white-space:pre-line}</style><p class=s id=n></p><p class=s>亡くなった子の思い出です。性格がいちばん近い動物の一文を選んでください。文の上手さや好みでなく、性格だけで。</p><blockquote id=m></blockquote><div id=o></div><button id=b>1つ前に戻る</button>
+<script>const I=ITEMS;let a=JSON.parse(localStorage.kj||'{}'),k=Object.keys(a).length;const $=i=>document.getElementById(i);function d(){if(k>=I.length){$('m').textContent='おわりです。ありがとうございました。';$('o').replaceChildren();$('n').textContent='';return}const x=I[k];$('n').textContent=(k+1)+' / '+I.length;$('m').textContent=x.memory;$('o').replaceChildren(...[...x.options.map(p=>[p.o,p.says]),['none','どれも近くない／同じくらい']].map(([v,t])=>{const b=document.createElement('button');b.textContent=t;b.onclick=async()=>{a[x.i]=v;localStorage.kj=JSON.stringify(a);k++;d();await fetch('/save',{method:'POST',body:JSON.stringify(a)})};return b}))}$('b').onclick=()=>{if(k){k--;d()}};d()</script>'''.replace('ITEMS',json.dumps(I,ensure_ascii=False).replace('<','\\u003c'))
+class H(http.server.BaseHTTPRequestHandler):
+    def do_GET(s):s.send_response(200);s.send_header('content-type','text/html; charset=utf-8');s.end_headers();s.wfile.write(P.encode())
+    def do_POST(s):(D/'human.json').write_bytes(s.rfile.read(int(s.headers['content-length'])));s.send_response(204);s.end_headers()
+    def log_message(s,*a):pass
+print(len(I),'items');http.server.HTTPServer(('127.0.0.1',8771),H).serve_forever()

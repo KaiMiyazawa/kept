@@ -26,19 +26,21 @@ Rescuers name character: "shy", "manja". Grieving owners describe it: "He waited
 
 It marks seven traits, sentence by sentence, in three languages: shy, affectionate, playful, calm, clever, loyal, sociable. The owner's own sentence is returned as the reason, so every match can be checked by eye.
 
-- **Teacher.** Three multilingual-e5-base models, trained on [N] labelled sentences and then used to label [N] unlabelled listing sentences.
-- **Student.** Four layers taken from a 12-layer multilingual MiniLM, trained on the teacher's soft labels. Vocabulary cut to the three languages, 8-bit weights: **[MB] MB**, against [MB] MB for the original. It runs in the browser, so the owner's words are not sent anywhere to be read.
+- **Teacher.** Three multilingual-e5-base models, trained on 2,806 labelled texts and then used to label 21,972 unlabelled listing sentences.
+- **Student.** Six layers of a 12-layer multilingual MiniLM, trained on the teacher's soft labels. Vocabulary cut to the words people use in the three languages, 8-bit weights: **25.5 MB**, against about 470 MB for the original. It runs in the maker's browser. Friends who visit download no model.
 
-| Macro F1 (95% interval) | Word list | Student | Teacher |
+| Macro F1 (95% interval) | Word list | Kept, as shipped | Teacher |
 |---|---|---|---|
-| Sentences by real rescuers, rescuers not seen in training (280) | [ ] | [ ] | [ ] |
-| Owners' memories, sealed set (240) | [ ] | [ ] | [ ] |
+| Sentences by real rescuers not seen in training (280) | 0.73 (0.60 to 0.81) | 0.79 (0.64 to 0.87) | 0.74 (0.63 to 0.81) |
+| Owners' memories, sealed set (240) | 0.34 (0.26 to 0.40) | **0.74 (0.68 to 0.79)** | 0.76 (0.70 to 0.81) |
 
-**How the numbers were made.** Listing sentences come from the 2019 PetFinder data and were split by rescuer. The owners' memories were written by an AI, because we had no permission to use real ones; the test memories were written separately from the training ones and opened once. Labels were also made by AI models reading a written rubric. A second, independent labelling of the 280 real sentences agreed at macro F1 [ ]. So read the first row as evidence on real writing, and the second as a stand-in until real owners use it.
+On rescuers' own writing the word list is nearly as good, and we cannot claim a difference. On memories it is not close. When a memory shows no trait, Kept still names one 10% of the time.
 
-**Where it fails.** [examples]
+**How the numbers were made.** Listing sentences come from the 2019 PetFinder data and were split by rescuer. The owners' memories were written by an AI, because we had no permission to use real ones; the test memories were written separately and opened once, after the model was frozen. The word-list column shows the better of two lists we tried. Labels were also made by AI models reading a written rubric. A second, independent labelling of the 280 real sentences agreed at macro F1 0.95. So read the first row as evidence on real writing, and the second as a stand-in until real owners use it.
 
-**Does character matter?** [N] memories, each with the animal chosen by the model, by the word list and at random, in random order with no labels. [who judged; result]
+**Where it fails.** Irony: "Everyone told us he would be a good guard dog. He slept through two break-ins" is still read as loyal. Hints: "She opened the fridge by herself" gets no trait. Then Kept says so plainly and introduces an animal without claiming a likeness. "Meet someone else" is always there.
+
+**Does character matter?** For 150 sealed memories we showed the animal chosen by Kept, by the word list and at random, shuffled and unlabelled, and asked whose line was most like the pet. Two AI judges chose Kept's animal in 58% and 43% of cases, the word list's in 30% and 19%, and the random one in 14% and 9%. These judges are AI models, not grieving people.
 
 **Who gets chosen.** Among near ties, animals whose past listing went unadopted for 100 days come first. Money goes to a shared fund, so an appealing photo does not take food from another animal.
 
@@ -60,7 +62,7 @@ Two streams, so nobody has to take a cut from a donation. The keepsake answers a
 
 The middle row uses 1.6%, the share of visitors who give on large US nonprofit sites (M+R Benchmarks 2026). It is not a Malaysian figure, and grief pages may differ in either direction. We leave keepsake sales out because we have no evidence for a rate.
 
-**Running cost.** Pages, model and photos are static files plus one small database on Cloudflare. The paid plan is US$5 a month, and includes 10 million requests. At 1,000 visitors a month that is about RM[ ] in total; at 100,000 it is still the same US$5. There is no AI bill, because the model runs on the visitor's device. The first visit downloads about [MB] MB, once, and only on pages where it may be needed.
+**Running cost.** Pages, model and photos are static files plus one small database on Cloudflare. The paid plan is US$5 a month, and includes 10 million requests. So 1,000 visitors cost at most US$5, and 100,000 in a month still cost US$5. There is no AI bill, because the model runs on the visitor's device. Someone making a page downloads about 23 MB compressed, once; on a slow line a word list answers instead.
 
 **How long does a month last?** Using the 2019 adoption-speed classes, a page funded for a full year would see a middle value of 3 to 5 animals find homes, depending on how long the 28% still waiting at 100 days go on waiting. The data does not say, so this is a range.
 

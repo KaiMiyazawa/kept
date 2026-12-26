@@ -16,4 +16,3 @@ export async function read(m,S){const n=S.length,near=S.map((_,i)=>S.slice(Math.
 /* [{k: trait, p: confidence, s: the owner's sentence that shows it}], most certain first */
 export async function traits(t,wait=8000){const S=split(t);if(!S.length)return[];
  const m=await Promise.race([load(),new Promise(r=>setTimeout(r,wait))]);return m?read(m,S):words(S)}
-if(typeof document!=='undefined')addEventListener('load',()=>setTimeout(load,600));
