@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Kept, video slides</title>
+<link rel="stylesheet" href="../../web/fonts/literata.css"><script src="numbers.js"></script>
+<style>
+*{box-sizing:border-box;margin:0}body{background:#4c463a;color:#f7f5f0;font:24px/1.45 Literata,Georgia,serif;width:100vw;height:100vh;overflow:hidden}
+.s{display:none;height:100vh;padding:60px 84px 110px}.s.on{display:grid}h1{font-weight:400;font-size:52px;line-height:1.14;letter-spacing:-.01em}.sm{font-size:17px;color:#dcddd6}
+.half.on{grid-template-columns:1fr 1fr;padding:0}.half img{width:100%;height:100vh;object-fit:cover}.half>div{padding:0 64px 90px;align-self:center;display:grid;gap:22px}
+.col{align-content:center;gap:34px}.bars{display:grid;gap:26px}.bar{display:grid;grid-template-columns:300px 1fr 90px;gap:22px;align-items:center}.bar i{display:block;height:34px;background:#f7f5f0;border-radius:2px}.bar.b i{background:#a59d8a}.bar b{font-weight:500;font-size:30px;font-variant-numeric:tabular-nums}
+.two{grid-template-columns:1fr 1fr;display:grid;gap:56px}.two>div{border-top:1px solid #ffffff66;padding-top:22px;display:grid;gap:12px;align-content:start}.two b{font-weight:400;font-size:46px;line-height:1.1}
+</style>
+<section class="s half" id="why"><img src="../../web/img/empty.jpg" alt=""><div><h1>The first animals it placed are old now, or gone.</h1><p>PetFinder.my has found homes since 2008.</p><p class="sm">AI-generated photo</p></div></section>
+<section class="s col" id="model"><h1>Rescuers name a character.<br>Owners describe it.</h1><div class="two"><div><p class="sm">A rescuer writes</p><p>“Shy, but once warmed up to the person, very manja.”</p></div><div><p class="sm">An owner writes</p><p>“She hid under the sofa until the last shoe had left the door.”</p></div></div></section>
+<section class="s col" id="score"><h1>Reading character in owners’ memories</h1><div class="bars" id="bars"></div><p class="sm" id="how"></p></section>
+<section class="s col" id="money"><h1>Two payments, so no one takes a cut of a gift</h1><div class="two"><div><b>RM30</b><p>A month of care, to a shared fund for animals still waiting</p></div><div><b>RM39, once</b><p>A keepsake booklet, to pay for running PetFinder.my</p></div></div><p class="sm" id="cost"></p></section>
+<section class="s half" id="end"><img src="../../web/img/tompok-window.jpg" alt=""><div><h1>Kept.</h1><p>A page that keeps them.<br>A month of care, in their name.</p><p class="sm" id="url"></p></div></section>
+<script>
+const N=window.KEPT,$=i=>document.getElementById(i);
+$('bars').innerHTML=N.bars.map(([n,v,c])=>`<div class="bar ${c}"><span>${n}</span><i style="width:${v*100}%"></i><b>${v.toFixed(2)}</b></div>`).join('');$('how').textContent=N.how;$('cost').textContent=N.cost;$('url').textContent=N.url;
+$(location.hash.slice(1)||'why').classList.add('on')
+</script></html>

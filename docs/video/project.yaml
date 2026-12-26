@@ -1,0 +1,69 @@
+# Three-minute video. Voice: Kokoro-82M (Apache 2.0), run locally.  build: cd ~/Documents/cutline && uv run cutline build <this file>
+title: Kept
+output: {width: 1920, height: 1080, fps: 30}
+workdir: ../../data/video/work
+voice:
+  engine: command
+  command: "$HOME/Documents/kept/data/video/.venv/bin/python $HOME/Documents/kept/data/video/say.py {text} {out}"
+  gap: 0.35
+style:
+  font: Georgia
+  css: ".cap span,.tx span{background:#20241fe0!important;color:#f7f5f0!important;font-weight:400!important;border-radius:3px!important;box-shadow:none!important}"
+  accent: "#f7f5f0"
+  text: "#f7f5f0"
+  background: "#4c463a"
+  captions: {max_chars: 62, size: 32}
+browser: {base_url: "http://127.0.0.1:8765", viewport: [1280, 720], device_scale_factor: 1.5, locale: en-US, type_delay: 0.045, color_scheme: dark}
+end_card: false
+scenes:
+  - id: open
+    kind: capture
+    setup: [{goto: "/?lang=en"}, {js: "new Promise(r=>setTimeout(r,2500))"}]
+    overlays: [{type: text, text: "Tompok is imagined. Her photos are AI-generated.", position: top, size: 24}]
+    steps:
+      - say: This is Tompok's page. She hid under the sofa until the last shoe had left the door.
+      - say: This month, in her name, someone is looking after a cat who is still waiting.
+  - id: why
+    kind: capture
+    transition: dissolve
+    setup: [{goto: "http://127.0.0.1:8770/docs/video/slides.html#why"}]
+    steps:
+      - say: PetFinder.my has found homes since 2008. The first animals it placed are old now, or gone.
+      - say: Their families already know what a rescued animal can be. Kept gives them a way back.
+  - id: make
+    kind: capture
+    transition: dissolve
+    setup: [{goto: "/?lang=en"}, {js: "new Promise(r=>setTimeout(r,2500))"}]
+    overlays: [{type: text, text: "Live demo. Kopi is imagined, his photo is AI-generated.", position: top, size: 24, duration: 9}]
+    steps:
+      - say: Here is a new one, from the start. No account, no fee, no advertising.
+      - click: "#new"
+      - type: "#fn"
+        text: Kopi
+      - type: "#fa"
+        text: "2011"
+      - type: "#fb"
+        text: "2025"
+      - say: The form is the page. It takes its colour from the photo.
+      - js: "(async()=>{const b=await(await fetch('/img/dog.jpg')).blob(),d=new DataTransfer();d.items.add(new File([b],'kopi.jpg',{type:'image/jpeg'}));const i=document.getElementById('fp');i.files=d.files;i.dispatchEvent(new Event('change'))})()"
+      - click: "#ft"
+      - type: "#ft"
+        text: He waited at the gate until all of us were home. Then he would go to sleep.
+      - click: "label:has(input[value='1'])"
+      - click: "#save"
+      - wait: "#own:not([hidden])"
+      - say: That is the whole page, finished, before anyone mentions money.
+      - say: Only if they want to, they press this.
+      - click: "#keep"
+      - wait: "#meet:not([hidden])"
+      - say: Kopi's own words led to a dog with the same character. Not the same face. The reason is always shown, so you can judge it.
+      - wait_for_narration: true
+      - click: "#give"
+      - say: One month of care is thirty ringgit. The payment here is simulated.
+      - type: "#gn"
+        text: Aina
+      - type: "#gt"
+        text: For the best doorman on our street.
+      - click: "#dlg button[value=ok]"
+      - wait: "#ledger:not([hidden])"
+      - say: The page has a private link. Instead of flowers, a friend can add a month.

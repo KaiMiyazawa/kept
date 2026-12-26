@@ -4,7 +4,7 @@
 
 ## The people nobody has asked
 
-PetFinder.my has been finding homes for animals since 2008. Dogs and cats live perhaps ten to fifteen years, so many of the first ones it placed are old now, or gone. Their owners already trust the site, and already know what a rescue animal can be. Yet nothing on the site speaks to them after the adoption day.
+PetFinder.my has been finding homes for animals since 2008. Dogs and cats live perhaps ten to fifteen years, so many of the first ones it placed are old now, or gone. Their owners already trust the site, and already know what a rescue animal can be. But the site is built for the day an animal is found, not the day it is lost.
 
 People who lose a pet look for something to do with the love that is left. Friends want to send something and do not know what. Kept gives both of them one small, real thing: a month of care for an animal still waiting, given in the name of the one they lost.
 
