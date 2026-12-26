@@ -6,3 +6,4 @@ web/pets/
 __pycache__/
 web/models/
 .wrangler/
+web/lib/

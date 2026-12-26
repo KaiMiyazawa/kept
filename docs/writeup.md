@@ -1,0 +1,80 @@
+# Kept: a page that keeps them, and a month of care in their name
+
+*Subtitle: The first families PetFinder.my made are now saying goodbye. This gives them a way back.*
+
+## The people nobody has asked
+
+PetFinder.my has been finding homes for animals since 2008. Dogs and cats live perhaps ten to fifteen years, so many of the first ones it placed are old now, or gone. Their owners already trust the site, and already know what a rescue animal can be. Yet nothing on the site speaks to them after the adoption day.
+
+People who lose a pet look for something to do with the love that is left. Friends want to send something and do not know what. Kept gives both of them one small, real thing: a month of care for an animal still waiting, given in the name of the one they lost.
+
+## What it does
+
+1. **Make a page.** A name, a photo, a few lines about what they were like. The form *is* the page: it takes its ground colour from the photo as soon as you add it. It is free, has no advertising, needs no account, and is finished before money is mentioned.
+2. **Meet one who is waiting.** Only if the owner presses the button. Kept reads their words and finds an animal with a similar *character*, never a similar face. Someone writes "She hid under the sofa whenever visitors came." Kept answers with Milo, whose rescuer wrote "Shy but once warmed up to the person, very manja."
+3. **Give a month.** RM30, the unit SPCA Selangor already uses. Payment is simulated here.
+4. **Friends join.** The page has a private link. Instead of flowers, a friend adds a month and a line.
+5. **When that animal goes home, the next month passes to another.** A year later the page shows the faces of those its months reached.
+
+English, Malay and Chinese are built in. It works with no photo and with one short sentence.
+
+**What it refuses to do.** It never says "replacement" or "looks just like". It does not suggest adopting. Yearly letters are off until the owner turns them on. It does not show how long an animal is predicted to wait, because that would turn grief into pressure.
+
+## The model: from what people write to what they mean
+
+Rescuers name character: "shy", "manja". Grieving owners describe it: "He waited at the gate until all of us were home." A word list reads the first kind well and the second badly, so this is the gap the model has to close.
+
+It marks seven traits, sentence by sentence, in three languages: shy, affectionate, playful, calm, clever, loyal, sociable. The owner's own sentence is returned as the reason, so every match can be checked by eye.
+
+- **Teacher.** Three multilingual-e5-base models, trained on [N] labelled sentences and then used to label [N] unlabelled listing sentences.
+- **Student.** Four layers taken from a 12-layer multilingual MiniLM, trained on the teacher's soft labels. Vocabulary cut to the three languages, 8-bit weights: **[MB] MB**, against [MB] MB for the original. It runs in the browser, so the owner's words are not sent anywhere to be read.
+
+| Macro F1 (95% interval) | Word list | Student | Teacher |
+|---|---|---|---|
+| Sentences by real rescuers, rescuers not seen in training (280) | [ ] | [ ] | [ ] |
+| Owners' memories, sealed set (240) | [ ] | [ ] | [ ] |
+
+**How the numbers were made.** Listing sentences come from the 2019 PetFinder data and were split by rescuer. The owners' memories were written by an AI, because we had no permission to use real ones; the test memories were written separately from the training ones and opened once. Labels were also made by AI models reading a written rubric. A second, independent labelling of the 280 real sentences agreed at macro F1 [ ]. So read the first row as evidence on real writing, and the second as a stand-in until real owners use it.
+
+**Where it fails.** [examples]
+
+**Does character matter?** [N] memories, each with the animal chosen by the model, by the word list and at random, in random order with no labels. [who judged; result]
+
+**Who gets chosen.** Among near ties, animals whose past listing went unadopted for 100 days come first. Money goes to a shared fund, so an appealing photo does not take food from another animal.
+
+## Money
+
+| | Where it goes | Price |
+|---|---|---|
+| A month of care | Shared fund for animals still waiting | RM30 |
+| The keepsake: twelve photos and a printed booklet | **Running PetFinder.my** | RM39 once |
+
+Two streams, so nobody has to take a cut from a donation. The keepsake answers a different wish, to keep something, and pays for the site itself.
+
+**Per 1,000 visitors to a page:**
+
+| | Gifts | Average | Raised | Payment fees |
+|---|---|---|---|---|
+| Low | 2 | RM30 | RM60 | about RM3 |
+| Middle | 16 | RM60 | RM960 | about RM22 |
+
+The middle row uses 1.6%, the share of visitors who give on large US nonprofit sites (M+R Benchmarks 2026). It is not a Malaysian figure, and grief pages may differ in either direction. We leave keepsake sales out because we have no evidence for a rate.
+
+**Running cost.** Pages, model and photos are static files plus one small database on Cloudflare. The paid plan is US$5 a month, and includes 10 million requests. At 1,000 visitors a month that is about RM[ ] in total; at 100,000 it is still the same US$5. There is no AI bill, because the model runs on the visitor's device. The first visit downloads about [MB] MB, once, and only on pages where it may be needed.
+
+**How long does a month last?** Using the 2019 adoption-speed classes, a page funded for a full year would see a middle value of 3 to 5 animals go home, depending on how long the 28% still waiting at 100 days go on waiting. The data does not say, so this is a range.
+
+## Putting it on PetFinder.my
+
+- One link in the owner's account ("In memory"), and a QR card for vets and pet cremation services.
+- The listing data it needs is already there: name, photo, description. Rescuers do nothing new.
+- The fund, the eligible rescuers and the payout check stay in PetFinder.my's hands.
+- Before launch: a real payment provider, photo and text checks, a report button, and conversations with owners of different faiths about the wording.
+
+## What came before
+
+Memorial pages that support rescue exist; The Pet Memorial in the US has run for years. What we have not seen is the link to one local animal, chosen by character, with the month handed on when that animal goes home.
+
+## Built with
+
+Claude Code wrote most of the code, the training sentences, the labels and the translations under my direction. Tompok, the cat on the example page, is imaginary and her photos were made with Z-Image-Turbo. The rescue animals are past listings from the competition data, credited to PetFinder.my and shown as examples only.
