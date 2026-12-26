@@ -1,0 +1,67 @@
+[
+ {
+  "id": "hide2",
+  "w": 1280,
+  "h": 1024,
+  "prompt": "a slim adult Malaysian domestic short-haired cat, mostly white coat, black patches over both ears and both eyes like a mask split by a white blaze down the forehead, a large black patch on the lower back, solid black tail, pale green eyes, pink nose, peeking out shyly from underneath a rattan sofa in a Malaysian living room, only the head and front paws visible, tiled floor. Ordinary candid family snapshot taken on a phone, natural light, slightly imperfect framing, realistic fur, no text, no watermark.",
+  "seeds": [
+   11,
+   22,
+   33
+  ]
+ },
+ {
+  "id": "feet2",
+  "w": 1280,
+  "h": 1024,
+  "prompt": "a slim adult Malaysian domestic short-haired cat, mostly white coat, black patches over both ears and both eyes like a mask split by a white blaze down the forehead, a large black patch on the lower back, solid black tail, pale green eyes, pink nose, asleep curled against a person's blanket-covered feet at the end of a bed at night, warm bedside lamp. No face visible. Ordinary candid family snapshot taken on a phone, natural light, slightly imperfect framing, realistic fur, no text, no watermark.",
+  "seeds": [
+   11,
+   22,
+   33
+  ]
+ },
+ {
+  "id": "window2",
+  "w": 1024,
+  "h": 1280,
+  "prompt": "a slim adult Malaysian domestic short-haired cat, mostly white coat, black patches over both ears and both eyes like a mask split by a white blaze down the forehead, a large black patch on the lower back, solid black tail, pale green eyes, pink nose, sitting on a window sill seen from behind and slightly to the side, watching heavy tropical rain through window grilles, potted plants outside. Ordinary candid family snapshot taken on a phone, natural light, slightly imperfect framing, realistic fur, no text, no watermark.",
+  "seeds": [
+   11,
+   22,
+   33
+  ]
+ },
+ {
+  "id": "kitten2",
+  "w": 1280,
+  "h": 1024,
+  "prompt": "A small kitten about ten weeks old, mostly white, black patches over both ears and both eyes split by a white blaze down the forehead, black tail, sitting inside an open cardboard box lined with a towel on a tiled floor. Older digital compact camera look, year 2012, mild flash. No text.",
+  "seeds": [
+   11,
+   22,
+   33
+  ]
+ },
+ {
+  "id": "empty",
+  "w": 1280,
+  "h": 1024,
+  "prompt": "An empty folded faded batik cloth beside a louvred window in a modest Malaysian terrace house, soft morning light, a slight round impression in the cloth, no animals, no people. Ordinary candid family snapshot taken on a phone, natural light, slightly imperfect framing, realistic fur, no text, no watermark.",
+  "seeds": [
+   11,
+   22
+  ]
+ },
+ {
+  "id": "dog",
+  "w": 1024,
+  "h": 1280,
+  "prompt": "Portrait of a medium-sized elderly brown mixed-breed Malaysian village dog, short coat, greying muzzle, white chest blaze, sitting on a porch of a Malaysian terrace house near a metal gate, late afternoon light, looking at the camera. Ordinary candid family snapshot taken on a phone, natural light, slightly imperfect framing, realistic fur, no text, no watermark.",
+  "seeds": [
+   11,
+   22,
+   33
+  ]
+ }
+]

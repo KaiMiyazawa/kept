@@ -1,0 +1,7 @@
+data/
+*.csv
+web/pets.json
+web/pets/
+.venv/
+__pycache__/
+web/models/
