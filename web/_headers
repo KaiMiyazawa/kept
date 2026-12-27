@@ -1,0 +1,7 @@
+/models/*
+  Cache-Control: public, max-age=604800
+/models/kept/onnx/*
+  ! Content-Type
+  Content-Type: application/wasm
+/lib/*
+  Cache-Control: public, max-age=604800

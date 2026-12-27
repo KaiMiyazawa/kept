@@ -62,7 +62,7 @@ Two streams, so nobody has to take a cut from a donation. The keepsake answers a
 
 The middle row uses 1.6%, the share of visitors who give on large US nonprofit sites (M+R Benchmarks 2026). It is not a Malaysian figure, and grief pages may differ in either direction. We leave keepsake sales out because we have no evidence for a rate.
 
-**Running cost.** Pages, model and photos are static files plus one small database on Cloudflare. The paid plan is US$5 a month, and includes 10 million requests. So 1,000 visitors cost at most US$5, and 100,000 in a month still cost US$5. There is no AI bill, because the model runs on the visitor's device. Someone making a page downloads about 23 MB compressed, once; on a slow line a word list answers instead.
+**Running cost.** Pages, model and photos are static files plus one small database on Cloudflare. The paid plan is US$5 a month, and includes 10 million requests. So 1,000 visitors cost at most US$5, and 100,000 in a month still cost US$5. There is no AI bill, because the model runs on the visitor's device. Someone making a page downloads about 22 MB compressed, once; on a slow line a word list answers instead.
 
 **How long does a month last?** Using the 2019 adoption-speed classes, a page funded for a full year would see a middle value of 3 to 5 animals find homes, depending on how long the 28% still waiting at 100 days go on waiting. The data does not say, so this is a range.
 
