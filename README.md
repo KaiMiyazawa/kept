@@ -5,6 +5,8 @@ Made for the Kaggle competition *PetFinder.my - AI Fur Good*. Payments, letters 
 
 **Try it:** https://kept.miyazawakai.com
 
+**Video (2:27):** https://youtu.be/UYXt0acSLUI
+
 Not related to kept.pet or any other service called Kept.
 
 ## Run it
