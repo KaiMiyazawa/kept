@@ -49,7 +49,7 @@ On rescuers' own writing the word list is nearly as good, and we cannot claim a 
 | | Where it goes | Price |
 |---|---|---|
 | A month of care | Shared fund for animals still waiting | RM30 |
-| The keepsake: twelve photos and a printed booklet | **Running PetFinder.my** | RM39 once |
+| The keepsake: twelve photos and a booklet file to print at home (nothing is shipped) | **Running PetFinder.my** | RM39 once |
 
 Two streams, so nobody has to take a cut from a donation. The keepsake answers a different wish, to keep something, and pays for the site itself.
 
