@@ -5,9 +5,8 @@ const go=i=>$(i).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:re
 let lang=new URLSearchParams(location.search).get('lang')||store.get('lang')||(/^(zh|ms)/.exec(navigator.language)||['en'])[0];if(!L[lang])lang='en';
 let t=L[lang];
 
-const EXAMPLE={example:true,name:'Tompok',read:[{k:'shy',p:.98,s:'She hid under the sofa whenever visitors came, and stayed there until the last shoe had left the door.'}],a:'2012',b:'2026',kind:2,months:[],
- text:'She hid under the sofa whenever visitors came, and stayed there until the last shoe had left the door.\n\nIt took her a year to sleep on my feet. After that she never slept anywhere else.',
- photos:[['hero',''],['kitten','The week she came home, 2012.'],['window','Rain was her favourite programme.'],['sofa','Coming out, once the shoes had gone.'],['bed','My side of the bed.']].map(([f,c])=>({src:`/img/tompok-${f}.jpg`,c}))};
+const EXAMPLE={example:true,name:'Tompok',a:'2012',b:'2026',kind:2,months:[],photos:[]};
+const speak=()=>{const[s,s2,...c]=t.ex;Object.assign(P,{text:`${s}\n\n${s2}`,read:[{k:'shy',p:.98,s}],photos:['hero','kitten','window','sofa','bed'].map((f,i)=>({src:`/img/tompok-${f}.jpg`,c:c[i]}))});read=null}; // the example, in the reader's language
 let P=EXAMPLE,key=null,cur=null,ahead=false,read=null;const seen=new Set();
 const petsReady=fetch('/pets.json').then(r=>r.json());let pets=[];petsReady.then(d=>{pets=d;if(P.months.length)ledger()});
 const petOf=i=>pets.find(p=>p.id===i);
@@ -27,7 +26,7 @@ const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.te
 const pic=(src,alt)=>{const i=new Image;i.src=src;i.alt=alt;return i};
 
 function words(){document.documentElement.lang=lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);document.querySelectorAll('[data-p]').forEach(e=>e.placeholder=t[e.dataset.p]);$('fpl').textContent=$('fimg').hidden?t.fphoto:t.fchange}
-function draw(){
+function draw(){if(P.example)speak();
  const[first,...rest]=P.photos;document.title=`${P.name} · Kept`;$('view').querySelector('.page').classList.toggle('nophoto',!first);
  if(first){$('photo').onload=()=>tint($('photo'));$('photo').src=first.src;$('photo').alt=t.photoOf(P.name)}else tint();
  $('name').textContent=P.name;$('name').classList.toggle('long',P.name.length>9);$('dates').textContent=[P.a,P.b].filter(Boolean).join(` ${t.to} `);show('dates',!!(P.a||P.b));
@@ -47,7 +46,7 @@ async function choose(next){
  const p=c.reduce((a,b)=>score(b)>score(a)?b:a);seen.add(p.id);return hit(p,mine)}
 const hit=(p,mine)=>({p,m:Object.keys(p.q).filter(k=>mine.has(k)).map(k=>mine.get(k)).sort((a,b)=>b.p-a.p)[0]});
 function drawMeet({p,m}){cur=p;$('pimg').src=`/pets/${p.id}.jpg`;$('pimg').alt=t.photoOf(p.n);$('ph').textContent=t.meet(p.n);
- const s=m&&m.s.replace(/[.。!！]$/,'');$('why').textContent=m?`${key||P.example?t.wrote(s):t.wrote3(s,P.name)}${lang==='zh'?'':' '}${t.too[m.k](p.n)}`:t.nolike(p.n);
+ const s=m&&(P.example?t.ex[0]:m.s).replace(/[.。!！]$/,'');$('why').textContent=m?`${key||P.example?t.wrote(s):t.wrote3(s,P.name)}${lang==='zh'?'':' '}${t.too[m.k](p.n)}`:t.nolike(p.n);
  $('quote').textContent=`“${m?p.q[m.k]:Object.values(p.q)[0]}”`;$('from').textContent=t.from(p.n)}
 let lastMeet=null;
 async function meet(next){const b=$(next?'other':'keep'),h=b.textContent;b.disabled=true;b.textContent=t.reading;
