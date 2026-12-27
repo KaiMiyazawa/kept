@@ -3,6 +3,10 @@
 A page for a pet who has died, and a month of care for a waiting animal in their name.
 Made for the Kaggle competition *PetFinder.my - AI Fur Good*. Payments, letters and the keepsake sale are simulated.
 
+**Try it:** https://kept.miyazawakai.com
+
+Not related to kept.pet or any other service called Kept.
+
 ## Run it
 
 ```
@@ -18,7 +22,7 @@ node test/api.mjs                 # every API rule, against the running server
 | `web/traits.js` | Reads character from the owner's words, in the browser |
 | `worker/` | Cloudflare Worker and D1 schema: pages, photos, simulated months |
 | `model/` | The labelling rubric, training sentences, and export to a small browser model |
-| `analysis/` | How long a month lasts; the blind comparison |
+| `analysis/` | How long a month lasts; the blind comparison and its AI judges |
 | `docs/` | The writeup and the video script |
 
 ## Not in this repository
@@ -31,4 +35,4 @@ node test/api.mjs                 # every API rule, against the running server
 
 - The owner's words are saved with their page, but they are read for character only on the owner's own device.
 - Training sentences and labels were written by AI models. Tompok and Kopi are imagined, and their photos are AI-generated (Z-Image-Turbo).
-- Code: MIT. Font: Literata, SIL Open Font License.
+- Code: MIT. Font: Literata, SIL Open Font License (`web/fonts/OFL.txt`).
