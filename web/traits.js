@@ -14,5 +14,5 @@ export async function read(m,S){const n=S.length,near=S.map((_,i)=>S.slice(Math.
  const{logits}=await m.net(m.tok([...S,...near],{padding:true,truncation:true,max_length:128})),L=logits.tolist(),f=v=>1/(1+Math.exp(-v)),o={};
  for(let i=0;i<n;i++)m.K.forEach((k,j)=>{const p=(f(L[i][j])+f(L[n+i][j]))/2;if(p>m.th[j]&&p>(o[k]?.p||0))o[k]={k,p,s:S[i]}});return Object.values(o).sort((a,b)=>b.p-a.p)}
 /* [{k: trait, p: confidence, s: the owner's sentence that shows it}], most certain first */
-export async function traits(t,wait=8000){const S=split(t);if(!S.length)return[];
+export async function traits(t,wait=20000){const S=split(t);if(!S.length)return[];
  const m=await Promise.race([load(),new Promise(r=>setTimeout(r,wait))]);return m?read(m,S):words(S)}
