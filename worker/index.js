@@ -13,6 +13,10 @@ async function view(db,p){const[ph,mo]=await db.batch([db.prepare('SELECT n,capt
 export default{async fetch(req,env){
  const u=new URL(req.url),s=u.pathname.split('/').filter(Boolean),m=req.method,db=env.DB;
  if(s[0]==='p'){const r=await env.ASSETS.fetch(new Request(new URL('/',u)));const h=new Headers(r.headers);h.set('x-robots-tag','noindex');h.set('referrer-policy','no-referrer');return new Response(r.body,{status:r.status,headers:h})}
+ // The model is compressed ahead of time: compressing 25 MB on the fly took the edge over a minute.
+ if(s[0]==='models'){if(!/\bbr\b/.test(req.headers.get('accept-encoding')||''))return env.ASSETS.fetch(req);
+  const r=await env.ASSETS.fetch(new Request(u+'.br'));if(!r.ok||/html/.test(r.headers.get('content-type')))return env.ASSETS.fetch(req);
+  return new Response(r.body,{encodeBody:'manual',headers:{'content-encoding':'br','content-type':'application/octet-stream','cache-control':'public,max-age=604800,no-transform',vary:'accept-encoding'}})}
  if(s[0]!=='api')return env.ASSETS.fetch(req);
  try{
   if(m!=='GET'){const o=req.headers.get('origin');if(o&&new URL(o).host!==u.host)return J({error:'origin'},403);

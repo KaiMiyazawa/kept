@@ -1,4 +1,4 @@
-import{L,langs}from'./i18n.js';import{traits,load}from'./traits.js';
+import{L,langs}from'./i18n.js';import{traits,load,read as readWith,split}from'./traits.js';
 const $=i=>document.getElementById(i),show=(i,v=true)=>{$(i).hidden=!v};
 const store={get:k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const go=i=>$(i).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
@@ -80,7 +80,7 @@ $('make').onsubmit=async e=>{e.preventDefault();const name=$('fn').value.trim();
  const b=$('save');b.disabled=true;b.textContent=t.saving;$('err').textContent='';
  try{const d={name,a:$('fa').value.trim(),b:$('fb').value.trim(),kind:+new FormData($('make')).get('k'),text:$('ft').value.trim(),photos:$('fimg').hidden?[]:[{src:$('fimg').src,c:''}]};key=null;const r=await api('','POST',d);
   store.set(`key:${r.id}`,r.key);history.pushState({},'',`/p/${r.id}`);await open(r.id);making(false);
-  if(P.text){const p=P;traits(p.text,60000).then(list=>{p.read=list;return api(`/${p.id}`,'PATCH',{read:list})}).catch(()=>{})}
+  if(P.text){const p=P;load().then(m=>m&&readWith(m,split(p.text))).then(list=>{if(!list)return;p.read=list;if(read?.of===p)read=null;return api(`/${p.id}`,'PATCH',{read:list})}).catch(()=>{})}
  document.querySelector('.txt').classList.add('come');scrollTo(0,0)}
  catch{$('err').textContent=t.fail}finally{b.disabled=false;b.textContent=t.fkeep}};
 

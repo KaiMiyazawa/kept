@@ -28,7 +28,7 @@ node test/api.mjs                 # every API rule, against the running server
 ## Not in this repository
 
 - `web/pets/`, `web/pets.json`, `data/`: photos and words from the competition data. Get them from Kaggle under its rules.
-- `web/models/kept/`: the trained model. `model/export.py` makes it from the notebook's output.
+- `web/models/kept/`: the trained model. `model/export.py` makes it from the notebook's output. `brotli -q 9 -w 24 web/models/kept/onnx/model_quantized.onnx` makes the compressed copy the Worker sends.
 - `web/lib/`: `transformers.min.js` and the two `ort-wasm-simd-threaded.jsep` files from `@huggingface/transformers` 3.7.1 (Apache 2.0).
 
 ## Good to know
