@@ -40,7 +40,7 @@ On rescuers' own writing the word list is nearly as good, and we cannot claim a 
 
 **Where it fails.** Irony: "Everyone told us he would be a good guard dog. He slept through two break-ins" is still read as loyal. Hints: "She opened the fridge by herself" gets no trait. Then Kept says so plainly and introduces an animal without claiming a likeness. "Meet someone else" is always there.
 
-**Does character matter?** For 150 sealed memories we showed the animal chosen by Kept, by the word list and at random, shuffled and unlabelled, and asked whose line was most like the pet. Two AI judges chose Kept's animal in 58% and 43% of cases, the word list's in 30% and 19%, and the random one in 14% and 9%. These judges are AI models, not grieving people.
+**Does character matter?** For 150 sealed memories we showed the animal chosen by Kept, by the word list and at random, shuffled and unlabelled, and asked whose line was most like the pet. Two AI judges chose Kept's animal in 58% and 43% of cases, the word list's in 30% and 19%, and the random one in 14% and 9%. We then gave six more AI judges a persona each, such as a nurse whose cat died six weeks ago, a rescue volunteer and a sceptical donor, and fixed the scoring before reading any answer. On average they chose Kept's animal in 50% of cases, the word list's in 24% and the random one in 9%, and all six ranked them in that order. They said "none is close" 26% to 52% of the time. All eight judges are AI models, not grieving people.
 
 **Who gets chosen.** Among near ties, animals whose past listing went unadopted for 100 days come first. Money goes to a shared fund, so an appealing photo does not take food from another animal.
 
